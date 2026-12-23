@@ -6,7 +6,7 @@ A Windows window manager that lets you hang windows at the top of your screen an
 
 **[下载 v2.44 · Windows x64 便携版](https://github.com/logeek404/Clothesline/releases/download/v2.44/Clothesline-v2.44-win-x64-portable.zip)** · [Release 说明](https://github.com/logeek404/Clothesline/releases/tag/v2.44) · [MITNC-1.0](LICENSE)
 
-[![从应用预览中拉出网页，再把上下两窗排成三列](docs/media/demo.gif)](docs/media/clothesline.mp4)
+[![拖宽左窗和右窗看邻窗回弹，再切到三列拉伸中间窗](docs/media/demo.gif)](docs/media/clothesline.mp4)
 
 [36 秒完整演示](docs/media/clothesline.mp4) · [中文字幕](docs/media/clothesline.zh-CN.srt) · [操作详解](video/PRODUCT.md) · [版本记录](docs/HISTORY.md)
 
