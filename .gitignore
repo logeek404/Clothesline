@@ -1,0 +1,28 @@
+# Local builds, caches and published applications
+bin/
+obj/
+.dotnet/
+.nuget/
+.vs/
+/.gitlocal/
+/v[0-9]*/
+/dist/
+*.zip
+*.pdb
+*.user
+*.suo
+*.log
+*.tmp
+workspaces.json
+.env
+.env.*
+
+# Test runs can contain desktop screenshots and live window details.
+/check.png
+/qa/*
+!/qa/*.cs
+!/qa/Live.csproj
+
+# Keep only the public-facing product notes and the finished demo under docs.
+/video/*
+!/video/PRODUCT.md
