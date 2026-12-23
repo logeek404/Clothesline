@@ -95,7 +95,7 @@ partial class Line {
         }
         foreach(var section in entries.GroupBy(e=>e.Group)){
             Section(section.Key);
-            foreach(var entry in section)Row(entry.Label,entry.Open);
+            foreach(var entry in section)Row(entry.Label,()=>RunTask(entry));
         }
         if(entries.Count!=0)menu.Items.Add(new Separator{Opacity=.35,Margin=new Thickness(6,4,6,4)});
         string target=app.Target.Length>0?app.Target:app.Executable??"";

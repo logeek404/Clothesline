@@ -26,6 +26,7 @@ partial class Line {
 
     bool IsCompanion(nint h,bool openingCard=false){
         if(!isolation||h==0||spaces.Any(group=>group.Contains(h)))return false;
+        if(browserJoins.Contains(h)||MatchLaunch(h)!=null)return false;
         var owner=Win.Owner(h);
         if(owner!=0)return Active.Contains(owner);
         if(companions.TryGetValue(h,out var link)){

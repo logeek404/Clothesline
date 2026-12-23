@@ -142,6 +142,16 @@ static class Win {
         if(!IsIconic(h)&&DwmGetWindowAttribute(h,9,out var frame,16)==0)return frame.Rect;
         GetWindowRect(h,out var box);return box.Rect;
     }
+    // Include existing visible windows on other monitors and minimized
+    // windows, even if their titles are temporarily empty.
+    public static HashSet<nint> AllToplevel(){
+        HashSet<nint> windows=[];
+        EnumWindows((h,_)=>{
+            if(IsWindowVisible(h))windows.Add(h);
+            return true;
+        },0);
+        return windows;
+    }
     public static List<nint> All(Rect screen){
         List<nint> result=[];
         EnumWindows((h,_)=>{

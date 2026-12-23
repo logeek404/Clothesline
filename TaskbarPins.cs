@@ -24,7 +24,7 @@ sealed record Launcher(string Name,string Target,string? Executable,BitmapSource
     static extern bool QueryFullProcessImageNameW(Microsoft.Win32.SafeHandles.SafeProcessHandle process,uint flags,System.Text.StringBuilder path,ref uint length);
     [DllImport("kernel32.dll",CharSet=CharSet.Unicode,ExactSpelling=true)]
     static extern int GetApplicationUserModelId(Microsoft.Win32.SafeHandles.SafeProcessHandle process,ref uint length,System.Text.StringBuilder id);
-    public void Launch()=>Process.Start(new ProcessStartInfo(Target){UseShellExecute=true})?.Dispose();
+    public void Launch()=>DesktopLaunch.Open(Target,[]);
 }
 
 static class TaskbarPins {

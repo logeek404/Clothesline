@@ -13,6 +13,7 @@ partial class Line {
     }
     void EnforceWorkspace(nint h){
         if(!isolation||closing||h==moving||drag!=0||opening.Contains(h)||joining.Contains(h)||restoringWindows.Contains(h))return;
+        if(launches.Count!=0&&!spaces.Any(s=>s.Contains(h))&&AdmitBrowser(h))return;
         if(IsCompanion(h)){
             if(cards.Remove(h))Draw();
             return;

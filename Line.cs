@@ -242,7 +242,7 @@ partial class Line : Window {
         Schedule(async ()=>{
             try{
                 if(pid!=0&&Win.Pid(h)==pid&&Win.Eligible(h))await JoinCard(h,drop,preview);
-            }finally{opening.Remove(h);}
+            }finally{opening.Remove(h);browserJoins.Remove(h);}
         });
     }
     async Task JoinCard(nint h,Point? drop,DropLayout? preview){
@@ -340,6 +340,7 @@ partial class Line : Window {
         CancelMotion();gestureVersion++;
         var outgoing=index==current?Array.Empty<nint>():Active.ToArray();
         if(index!=current){
+            launches.Clear();
             foreach(var h in Active){
                 ParkCompanions(h,true);
                 if(!Win.IsIconic(h)&&!Win.IsZoomed(h))positions[h]=Win.Frame(h);

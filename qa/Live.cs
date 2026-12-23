@@ -50,8 +50,9 @@ partial class Line {
     static bool unevenCheck=Environment.GetCommandLineArgs().Contains("--uneven");
     static bool companionCheck=Environment.GetCommandLineArgs().Contains("--companions");
     static bool menuCheck=Environment.GetCommandLineArgs().Contains("--menus");
-    static bool isolationCheck=menuCheck||companionCheck||unevenCheck||guideCheck||columnsFlow||previewCheck||flowCheck||stressCheck||launcherCheck||doubleCheck||historyCheck||deskCheck||regionCheck||fullCheck||matrixCheck||Environment.GetCommandLineArgs().Contains("--isolation");
-    static string LogFile=>menuCheck?"qa/menus.log":companionCheck?"qa/companions.log":ctrlGuideCheck?"qa/ctrl-guides.log":unevenCheck?"qa/uneven.log":guideCheck?"qa/guide-drag.log":regionCheck?"qa/regions.log":columnsFlow?"qa/columns-flow.log":previewCheck?"qa/previews.log":flowCheck?"qa/flow.log":stressCheck?"qa/stress.log":launcherCheck?"qa/launchers.log":doubleCheck?"qa/doubles.log":historyCheck?"qa/history.log":anchorCheck?"qa/anchors.log":lanesCheck?(strictLanes?"qa/lanes-strict.log":"qa/lanes.log"):deskCheck?"qa/desks.log":rackCheck?(limitedCheck?"qa/v225-rack-limited.log":"qa/v225-rack.log"):matrixCheck?(limitedCheck?"qa/v225-matrix-limited.log":"qa/v225-matrix.log"):fullCheck?"qa/full.log":bannerCheck?"qa/banner.log":edges?"qa/edges.log":cornerCheck?(cornerChrome?"qa/corner-chrome.log":"qa/corner.log"):isolationCheck?"qa/isolation.log":columnCheck?"qa/column.log":splitCheck?"qa/split.log":placementCheck?"qa/placement.log":cycleCheck?"qa/cycle.log":perfCheck?"qa/perf.log":ropeCheck?"qa/rope.log":dropCheck?"qa/drop.log":ctrlCheck?"qa/ctrl.log":zoomCheck?"qa/zoom.log":apps?"qa/apps.log":"qa/live.log";
+    static bool browserCheck=Environment.GetCommandLineArgs().Contains("--browser-launch");
+    static bool isolationCheck=browserCheck||menuCheck||companionCheck||unevenCheck||guideCheck||columnsFlow||previewCheck||flowCheck||stressCheck||launcherCheck||doubleCheck||historyCheck||deskCheck||regionCheck||fullCheck||matrixCheck||Environment.GetCommandLineArgs().Contains("--isolation");
+    static string LogFile=>browserCheck?"qa/browser-launch.log":menuCheck?"qa/menus.log":companionCheck?"qa/companions.log":ctrlGuideCheck?"qa/ctrl-guides.log":unevenCheck?"qa/uneven.log":guideCheck?"qa/guide-drag.log":regionCheck?"qa/regions.log":columnsFlow?"qa/columns-flow.log":previewCheck?"qa/previews.log":flowCheck?"qa/flow.log":stressCheck?"qa/stress.log":launcherCheck?"qa/launchers.log":doubleCheck?"qa/doubles.log":historyCheck?"qa/history.log":anchorCheck?"qa/anchors.log":lanesCheck?(strictLanes?"qa/lanes-strict.log":"qa/lanes.log"):deskCheck?"qa/desks.log":rackCheck?(limitedCheck?"qa/v225-rack-limited.log":"qa/v225-rack.log"):matrixCheck?(limitedCheck?"qa/v225-matrix-limited.log":"qa/v225-matrix.log"):fullCheck?"qa/full.log":bannerCheck?"qa/banner.log":edges?"qa/edges.log":cornerCheck?(cornerChrome?"qa/corner-chrome.log":"qa/corner.log"):isolationCheck?"qa/isolation.log":columnCheck?"qa/column.log":splitCheck?"qa/split.log":placementCheck?"qa/placement.log":cycleCheck?"qa/cycle.log":perfCheck?"qa/perf.log":ropeCheck?"qa/rope.log":dropCheck?"qa/drop.log":ctrlCheck?"qa/ctrl.log":zoomCheck?"qa/zoom.log":apps?"qa/apps.log":"qa/live.log";
     [DllImport("user32.dll")] static extern bool EnumWindows(Win.Visit visitor,nint ptr);
     [DllImport("user32.dll",CharSet=CharSet.Unicode)] static extern int GetClassName(nint h,System.Text.StringBuilder s,int count);
     static string ClassName(nint h){var s=new System.Text.StringBuilder(128);GetClassName(h,s,128);return s.ToString();}
@@ -304,6 +305,7 @@ partial class Line {
         nint explorer=0;
         File.WriteAllText(LogFile,"desktop "+primaryWork+" scale "+dpi+Environment.NewLine);
         try{
+            if(browserCheck){await CheckBrowserLaunch();return;}
             if(apps){
                 string profile=Path.Combine(Path.GetTempPath(),folder+"-Chrome");
                 string dir=Path.Combine(Path.GetFullPath("obj"),folder);
@@ -500,7 +502,7 @@ partial class Line {
             Log("COMPLETE failures="+failures);
         }catch(Exception ex){failures++;Log("ABORT "+ex);}
         finally{
-            if(!menuCheck&&!companionCheck&&!perfCheck&&!regionCheck&&!matrixCheck&&!columnsFlow&&!unevenCheck&&!ctrlGuideCheck)Move(saved);
+            if(!browserCheck&&!menuCheck&&!companionCheck&&!perfCheck&&!regionCheck&&!matrixCheck&&!columnsFlow&&!unevenCheck&&!ctrlGuideCheck)Move(saved);
             if(explorer!=0&&Win.Title(explorer).Contains(folder))PostMessageW(explorer,16,0,0);
             foreach(var proc in processes){
                 if(!proc.HasExited&&testHandles.Contains(proc.MainWindowHandle))PostMessageW(proc.MainWindowHandle,16,0,0);

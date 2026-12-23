@@ -5,7 +5,8 @@
     <UseWPF>true</UseWPF>
     <UseWindowsForms>true</UseWindowsForms>
     <ApplicationIcon>hanger.ico</ApplicationIcon>
-    <Version>2.42.0</Version>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Version>2.44.0</Version>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <NuGetAudit>false</NuGetAudit>

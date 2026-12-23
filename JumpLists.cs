@@ -9,11 +9,13 @@ using System.Text.RegularExpressions;
 // system-generated Recent category. Read only the selected app's list.
 static class JumpLists {
     internal sealed record Entry(string Group,string Label,string Target,string[] Args){
-        public void Open(){
-            var start=new ProcessStartInfo(Target){UseShellExecute=true};
-            foreach(var arg in Args)start.ArgumentList.Add(arg);
-            Process.Start(start)?.Dispose();
-        }
+        // Custom task groups are identified while reading the shell link.
+        // Recent URLs may only open a tab and must not reserve a new window.
+        public bool OpensBrowserWindow=>Group=="任务"&&
+            Path.GetFileName(Target).ToLowerInvariant() is "msedge.exe" or "chrome.exe"&&
+            !Args.Any(a=>Uri.TryCreate(a,UriKind.Absolute,out var uri)&&uri.Scheme is "http" or "https");
+
+        public void Open()=>DesktopLaunch.Open(Target,Args);
     }
     static readonly Guid linkClass=new("00021401-0000-0000-C000-000000000046");
     [ComImport,Guid("00000109-0000-0000-C000-000000000046"),InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
@@ -208,6 +210,11 @@ static class JumpLists {
         }catch(Exception ex) when(ex is COMException or IOException or ArgumentException or UnauthorizedAccessException or InvalidCastException){
             Debug.WriteLine(ex.Message);
         }
+        // Edge can temporarily publish links bound to a different profile.
+        // Never reuse those switches. Keep a clean new-window command available.
+        if(string.Equals(Path.GetFileName(app.Executable),"msedge.exe",StringComparison.OrdinalIgnoreCase)&&
+           !list.Any(e=>e.OpensBrowserWindow&&!e.Args.Contains("--inprivate")))
+            list.Add(new("任务","新建窗口",app.Executable!,["--edge-jumplist-new-window"]));
         return list;
     }
 }
