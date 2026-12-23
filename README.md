@@ -6,9 +6,15 @@ A Windows window manager that lets you hang windows at the top of your screen an
 
 **[下载 v2.44 · Windows x64 便携版](https://github.com/logeek404/Clothesline/releases/download/v2.44/Clothesline-v2.44-win-x64-portable.zip)** · [Release 说明](https://github.com/logeek404/Clothesline/releases/tag/v2.44) · [MITNC-1.0](LICENSE)
 
-[![拖宽左窗和右窗看邻窗回弹，再切到三列拉伸中间窗](docs/media/demo.gif)](docs/media/clothesline.mp4)
+[![拖宽左窗和右窗看邻窗回弹，再切到三列拉伸中间窗。点击在 YouTube 观看完整演示](docs/media/demo.gif)](https://youtu.be/wX-yyH2Lev0)
 
-[36 秒完整演示](docs/media/clothesline.mp4) · [中文字幕](docs/media/clothesline.zh-CN.srt) · [操作详解](video/PRODUCT.md) · [版本记录](docs/HISTORY.md)
+<table>
+  <tr>
+    <td><a href="https://youtu.be/wX-yyH2Lev0"><img src="docs/media/youtube.jpg" width="192" alt="Hang Your Windows · Clothesline"></a></td>
+    <td><a href="https://youtu.be/wX-yyH2Lev0"><strong>▶ 在 YouTube 观看 36 秒完整演示</strong></a><br><br>
+    <a href="docs/media/clothesline.zh-CN.srt">中文字幕</a> · <a href="video/PRODUCT.md">操作详解</a> · <a href="docs/HISTORY.md">版本记录</a></td>
+  </tr>
+</table>
 
 ## 第一次使用
 
